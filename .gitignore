@@ -1,0 +1,21 @@
+# Python & Virtual Environment
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.streamlit/secrets.toml
+
+# Database files
+database/*.db
+database/*.db-journal
+database/*.sqlite
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
