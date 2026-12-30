@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import json
 from typing import Any
-import streamlit.components.v1 as components
+import streamlit as st
 
 LANGUAGE_CONFIG: dict[str, dict[str, Any]] = {
     "English": {
@@ -79,39 +79,41 @@ def render_voice_widget(
 
     widget_html = f"""
     <div style="
-        background: linear-gradient(135deg, #091124 0%, #161F3D 100%);
-        border: 1px solid rgba(245, 158, 11, 0.45);
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #D7263D;
         border-radius: 14px;
         padding: 14px 16px;
-        color: #F8FAFC;
+        color: #101A2C;
         font-family: Inter, system-ui, sans-serif;
+        box-shadow: 0 2px 10px rgba(16, 26, 44, 0.06);
     ">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
-                <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:#FBBF24; font-weight:700;">
+                <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:#D7263D; font-weight:700;">
                     LIFE AI Voice Console • {safe_lang_label} ({bcp47})
                 </div>
-                <div id="voice-status" style="font-size:12.5px; color:#CBD5E1; margin-top:3px;">
+                <div id="voice-status" style="font-size:12.5px; color:#52607A; margin-top:3px;">
                     Ready for voice playback or microphone input.
                 </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <button onclick="speakText(replyText)" style="background:linear-gradient(135deg,#B91C3C,#E11D48);color:white;border:none;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
-                    🔊 Speak Reply
+                <button onclick="speakText(replyText)" style="background:#D7263D;color:#FFFFFF;border:none;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
+                    Speak Reply
                 </button>
-                <button onclick="speakText(latestNotif)" style="background:#1E293B;color:#FDA4AF;border:1px solid #E11D48;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
-                    🔔 Read Latest Alert
+                <button onclick="speakText(latestNotif)" style="background:#101A2C;color:#FFFFFF;border:none;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
+                    Read Latest Alert
                 </button>
-                <button onclick="speakText(allUnread)" style="background:#1E293B;color:#93C5FD;border:1px solid #3B82F6;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
-                    📢 Read All Unread
+                <button onclick="speakText(allUnread)" style="background:#F4F6FA;color:#101A2C;border:1px solid #CBD5E1;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
+                    Read All Unread
                 </button>
-                <button onclick="stopSpeaking()" style="background:#1E293B;color:#E2E8F0;border:1px solid #475569;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
-                    ⏹ Stop
+                <button onclick="stopSpeaking()" style="background:#F4F6FA;color:#52607A;border:1px solid #CBD5E1;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12.5px;">
+                    Stop
                 </button>
                 {mic_btn}
             </div>
         </div>
-        <div id="transcript-box" style="margin-top:8px;padding:8px 10px;background:rgba(5,9,20,0.7);border-radius:8px;border:1px solid rgba(148,163,184,0.2);font-size:12.5px;color:#94A3B8;display:none;"></div>
+        <div id="transcript-box" style="margin-top:8px;padding:8px 10px;background:#F4F6FA;border-radius:8px;border:1px solid #E2E8F0;font-size:12.5px;color:#101A2C;display:none;"></div>
     </div>
 
     <script>
@@ -173,4 +175,4 @@ def render_voice_widget(
         }}
     </script>
     """
-    components.html(widget_html, height=132)
+    st.iframe(widget_html, height=132)

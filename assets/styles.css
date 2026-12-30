@@ -1,215 +1,357 @@
-/* BloodLink AI — Dark Navy, Blood Red, White & Gold Animated Theme */
+/* BloodLink AI — Premium Healthcare Technology SaaS Theme
+ * Palette: Deep Navy #101A2C | Crimson Red #D7263D | White #FFFFFF | Gold #D4AF37 | Soft BG #F4F6FA
+ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
 :root {
-    --navy-950: #050914;
-    --navy-900: #091124;
-    --navy-800: #0F1B38;
-    --blood-600: #B91C3C;
-    --blood-500: #E11D48;
-    --gold-500: #F59E0B;
-    --gold-400: #FBBF24;
-    --text-primary: #F8FAFC;
-    --text-muted: #94A3B8;
-    --border-subtle: rgba(148, 163, 184, 0.16);
+    --navy: #101A2C;
+    --navy-light: #1C2B45;
+    --crimson: #D7263D;
+    --crimson-dark: #B51D31;
+    --gold: #D4AF37;
+    --gold-soft: rgba(212, 175, 55, 0.14);
+    --white: #FFFFFF;
+    --bg-soft: #F4F6FA;
+    --text-main: #101A2C;
+    --text-muted: #52607A;
+    --border-card: #E2E8F0;
+    --shadow-sm: 0 2px 10px rgba(16, 26, 44, 0.05);
+    --shadow-md: 0 8px 24px rgba(16, 26, 44, 0.08);
 }
 
+/* Main App Canvas */
 .stApp {
-    background: radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.13), transparent 36%),
-                radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.08), transparent 32%),
-                linear-gradient(160deg, #050914 0%, #091124 55%, #0D1630 100%);
-    color: var(--text-primary);
+    background-color: var(--bg-soft);
+    color: var(--text-main);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #070D1D 0%, #0B152E 100%);
-    border-right: 1px solid rgba(245, 158, 11, 0.22);
+.block-container {
+    padding-top: 1.2rem;
+    padding-bottom: 2.5rem;
+    max-width: 1280px;
 }
 
+/* Fixed Premium Deep Navy Sidebar */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #101A2C 0%, #0B1320 100%);
+    color: #FFFFFF;
+    border-right: 2px solid rgba(212, 175, 55, 0.35);
+}
+
+section[data-testid="stSidebar"] * {
+    color: #E2E8F0;
+}
+
+section[data-testid="stSidebar"] a {
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+section[data-testid="stSidebar"] a:hover {
+    background: rgba(215, 38, 61, 0.16);
+    transform: translateX(2px);
+}
+
+/* Animations */
 @keyframes heartbeat {
     0%, 100% { transform: scale(1); }
-    14% { transform: scale(1.18); }
-    28% { transform: scale(1); }
-    42% { transform: scale(1.13); }
+    15% { transform: scale(1.14); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.10); }
     70% { transform: scale(1); }
 }
 
-@keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
-    50% { box-shadow: 0 0 24px 4px rgba(245, 158, 11, 0.22); }
-}
-
-@keyframes notifGlow {
-    0%, 100% { box-shadow: 0 0 6px rgba(225, 29, 72, 0.65); }
-    50% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.85); }
-}
-
-@keyframes slideFadeIn {
+@keyframes fadeInSlide {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.heartbeat-icon {
-    display: inline-block;
-    animation: heartbeat 1.7s infinite ease-in-out;
-    color: var(--blood-500);
+@keyframes pulseRing {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(215, 38, 61, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(215, 38, 61, 0.0); }
 }
 
-.gold-accent {
-    color: var(--gold-400);
-    font-weight: 700;
+.heartbeat-svg {
+    display: inline-flex;
+    align-items: center;
+    animation: heartbeat 1.75s infinite ease-in-out;
 }
 
-/* Role-Specific Hero Banners */
-.bloodlink-hero {
-    background: linear-gradient(135deg, rgba(15, 27, 56, 0.94) 0%, rgba(185, 28, 60, 0.25) 65%, rgba(245, 158, 11, 0.14) 100%);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    border-radius: 16px;
-    padding: 1.5rem 2rem;
-    margin-bottom: 1.25rem;
-    animation: slideFadeIn 0.45s ease-out, pulseGlow 4.5s infinite ease-in-out;
-    backdrop-filter: blur(12px);
+/* Top Navigation Bar */
+.saas-navbar {
+    background: var(--white);
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1.15rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fadeInSlide 0.3s ease-out;
 }
 
-.hero-donor {
-    border-color: rgba(225, 29, 72, 0.55);
-    background: linear-gradient(135deg, rgba(28, 11, 28, 0.92) 0%, rgba(185, 28, 60, 0.28) 100%);
-}
-
-.hero-hospital {
-    border-color: rgba(56, 189, 248, 0.45);
-    background: linear-gradient(135deg, rgba(9, 25, 48, 0.94) 0%, rgba(14, 116, 144, 0.28) 100%);
-}
-
-.hero-ngo {
-    border-color: rgba(251, 191, 36, 0.55);
-    background: linear-gradient(135deg, rgba(15, 27, 56, 0.94) 0%, rgba(180, 83, 9, 0.25) 100%);
-}
-
-.bloodlink-hero h1 {
-    margin: 0;
-    font-size: 1.95rem;
+.saas-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--navy);
     letter-spacing: -0.02em;
-    background: linear-gradient(90deg, #FFFFFF 0%, #FDE68A 55%, #FDA4AF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
-.bloodlink-hero p {
-    margin: 0.4rem 0 0 0;
+.saas-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--gold-soft);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+}
+
+/* Hero Section */
+.saas-hero {
+    background: linear-gradient(125deg, #101A2C 0%, #192742 68%, #2B1628 100%);
+    border-radius: 18px;
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.35rem;
+    color: #FFFFFF;
+    box-shadow: var(--shadow-md);
+    border-bottom: 3px solid var(--gold);
+    animation: fadeInSlide 0.4s ease-out;
+}
+
+.saas-hero-donor { border-left: 5px solid var(--crimson); }
+.saas-hero-hospital { border-left: 5px solid #38BDF8; }
+.saas-hero-ngo { border-left: 5px solid var(--gold); }
+
+.saas-hero h1 {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+}
+
+.saas-hero p {
+    margin: 0.5rem 0 0 0;
     color: #CBD5E1;
-    font-size: 0.96rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 780px;
 }
 
-.glass-card {
-    background: rgba(15, 27, 56, 0.74);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 1.15rem 1.35rem;
-    margin-bottom: 1rem;
-    backdrop-filter: blur(10px);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    animation: slideFadeIn 0.4s ease-out;
-}
-
-.glass-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(251, 191, 36, 0.5);
-}
-
-.metric-card {
-    background: linear-gradient(145deg, rgba(15, 27, 56, 0.92), rgba(11, 19, 43, 0.96));
-    border: 1px solid rgba(245, 158, 11, 0.3);
-    border-radius: 14px;
-    padding: 1.1rem 1.2rem;
-    animation: slideFadeIn 0.35s ease-out;
-}
-
-.metric-label {
-    font-size: 0.76rem;
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #94A3B8;
-    font-weight: 600;
-}
-
-.metric-value {
-    font-size: 1.85rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    margin-top: 0.2rem;
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.metric-sub {
-    font-size: 0.8rem;
-    color: #FBBF24;
-    margin-top: 0.2rem;
-}
-
-.notif-glow-badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #B91C3C, #E11D48);
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 0.82rem;
-    border: 1px solid #FBBF24;
-    animation: notifGlow 2s infinite ease-in-out;
-}
-
-.blood-pill {
-    display: inline-block;
+    color: #F6DC80;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.4);
     padding: 0.25rem 0.7rem;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #B91C3C, #E11D48);
-    color: #FFFFFF;
-    font-weight: 800;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
 }
 
-.stButton > button {
-    background: linear-gradient(135deg, #B91C3C 0%, #E11D48 100%);
+/* Stat Cards */
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    animation: fadeInSlide 0.35s ease-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(212, 175, 55, 0.65);
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0.3rem 0 0.15rem 0;
+}
+
+.stat-sub {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--crimson);
+}
+
+/* White Content & Feature Cards */
+.saas-card {
+    background: var(--white);
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeInSlide 0.4s ease-out;
+}
+
+.saas-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.saas-card h4 {
+    margin: 0.5rem 0 0.35rem 0;
+    color: var(--navy);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+}
+
+.saas-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+/* Empty State */
+.empty-state {
+    background: var(--white);
+    border: 1px dashed #CBD5E1;
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    margin: 0.75rem 0;
+}
+
+.empty-state h4 {
+    margin: 0.6rem 0 0.25rem 0;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* Glowing Notification Pill */
+.notif-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    background: var(--crimson);
     color: #FFFFFF;
-    border: 1px solid rgba(251, 191, 36, 0.4);
+    font-size: 0.78rem;
+    font-weight: 700;
+    animation: pulseRing 2s infinite;
+}
+
+.blood-badge {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 8px;
+    background: var(--crimson);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 0.84rem;
+}
+
+.gold-pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: #8A6D14;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+/* Buttons */
+.stButton > button {
+    background: var(--crimson);
+    color: #FFFFFF;
+    border: 1px solid var(--crimson-dark);
     border-radius: 10px;
     font-weight: 600;
     padding: 0.5rem 1.1rem;
     transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(215, 38, 61, 0.22);
 }
 
 .stButton > button:hover {
-    background: linear-gradient(135deg, #9F1239 0%, #BE123C 100%);
-    box-shadow: 0 0 18px rgba(225, 29, 72, 0.45);
+    background: var(--crimson-dark);
+    color: #FFFFFF;
     transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(215, 38, 61, 0.3);
 }
 
-/* Certificate with Demo Watermark */
+/* Certificate Card */
 .cert-card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #0B152E 0%, #1F1228 100%);
-    border: 2px solid #F59E0B;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAFBFD 100%);
+    border: 2px solid var(--gold);
+    border-top: 6px solid var(--navy);
     border-radius: 16px;
     padding: 1.6rem;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-md);
 }
 
 .cert-watermark {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(-18deg);
-    font-size: 1.7rem;
+    transform: translate(-50%, -50%) rotate(-16deg);
+    font-size: 1.6rem;
     font-weight: 800;
-    color: rgba(251, 191, 36, 0.09);
+    color: rgba(16, 26, 44, 0.06);
     letter-spacing: 0.16em;
     pointer-events: none;
     white-space: nowrap;
+}
+
+/* Footer */
+.saas-footer {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--navy);
+    color: #CBD5E1;
+    border-radius: 14px;
+    border-top: 3px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.84rem;
 }

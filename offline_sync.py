@@ -6,7 +6,7 @@ import json
 import uuid
 from typing import Any
 
-import streamlit.components.v1 as components
+import streamlit as st
 
 import database as db
 import fraud_detection
@@ -146,17 +146,19 @@ def render_indexeddb_sync_widget(cached_summary: dict[str, Any], pending_drafts:
 
     html_code = f"""
     <div style="
-        background: rgba(15, 27, 56, 0.78);
-        border: 1px solid rgba(245, 158, 11, 0.4);
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #D4AF37;
         border-radius: 12px;
         padding: 12px 16px;
-        color: #F8FAFC;
+        color: #101A2C;
         font-family: Inter, system-ui, sans-serif;
         font-size: 13px;
+        box-shadow: 0 2px 8px rgba(16, 26, 44, 0.05);
     ">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span><strong style="color:#FBBF24;">IndexedDB Offline Cache</strong> • Non-sensitive summary & draft IDs</span>
-            <span id="idb-status" style="color:#6EE7B7;">Initializing...</span>
+            <span><strong style="color:#101A2C;">IndexedDB Offline Cache</strong> • Non-sensitive summary & draft IDs</span>
+            <span id="idb-status" style="color:#15803D;font-weight:600;">Initializing...</span>
         </div>
     </div>
     <script>
@@ -182,4 +184,4 @@ def render_indexeddb_sync_widget(cached_summary: dict[str, Any], pending_drafts:
         }};
     </script>
     """
-    components.html(html_code, height=62)
+    st.iframe(html_code, height=62)

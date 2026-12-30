@@ -1,99 +1,56 @@
-"""BloodLink AI — Landing Page & Command Center."""
+"""BloodLink AI — Premium Healthcare SaaS Landing & Command Center."""
 
 from __future__ import annotations
 
-from pathlib import Path
-import folium
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from streamlit_folium import st_folium
 
 import database as db
+import ui_components as ui
 
-st.set_page_config(
-    page_title="BloodLink AI | Intelligent Blood Donation Coordination",
-    page_icon="🩸",
-    layout="wide",
-    initial_sidebar_state="expanded",
+metrics = ui.init_page("BloodLink AI | Intelligent Blood Donation Coordination", active_nav="Command Center")
+
+ui.render_hero(
+    badge="AI-Assisted Healthcare Coordination",
+    title="BLOODLINK AI",
+    subtitle=(
+        "Intelligent Blood Donation Coordination Through AI. Connecting verified donors, "
+        "hospitals, and authorised NGOs with human-in-the-loop verification, multilingual LIFE AI "
+        "voice guidance, and low-network resilience."
+    ),
+    show_heartbeat=True,
 )
 
-db.init_db()
+# Clear Login & Register Action Bar
+cta1, cta2, cta3, cta4 = st.columns(4)
+with cta1:
+    if st.button("Donor Login", width="stretch"):
+        st.switch_page("pages/1_Donor_Registration.py")
+with cta2:
+    if st.button("Register as Donor", width="stretch"):
+        st.switch_page("pages/1_Donor_Registration.py")
+with cta3:
+    if st.button("Hospital Portal", width="stretch"):
+        st.switch_page("pages/2_Hospital_Dashboard.py")
+with cta4:
+    if st.button("NGO & Admin Console", width="stretch"):
+        st.switch_page("pages/3_NGO_Dashboard.py")
 
-css_path = Path(__file__).resolve().parent / "assets" / "styles.css"
-if css_path.exists():
-    st.markdown(f"<style>{css_path.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+ui.render_html("<div style='height:8px;'></div>")
 
-metrics = db.get_dashboard_metrics()
+# Consistent Statistics Cards from SQLite
+s1, s2, s3, s4 = st.columns(4)
+with s1:
+    ui.render_stat_card("Verified Donors", metrics["total_donors"], f"{metrics['available_donors']} consented & ready", "users")
+with s2:
+    ui.render_stat_card("Active Requests", metrics["active_requests"], f"{metrics['pending_verifications']} awaiting NGO review", "activity")
+with s3:
+    ui.render_stat_card("Smart Alerts", metrics["alerts_sent"], f"{metrics['unread_alerts']} unread • Human-verified", "bell")
+with s4:
+    ui.render_stat_card("Demo Certificates", metrics["certificates_issued"], f"{metrics['fulfilled_requests']} requests fulfilled", "award")
 
-# Sidebar
-with st.sidebar:
-    st.markdown("### <span class='heartbeat-icon'>🩸</span> BLOODLINK AI", unsafe_allow_html=True)
-    st.caption("Intelligent Blood Donation Coordination Through AI.")
-    if metrics["unread_alerts"] > 0:
-        st.markdown(f"<div class='notif-glow-badge'>🔔 {metrics['unread_alerts']} Unread Demo Alert(s)</div>", unsafe_allow_html=True)
-        st.markdown("<br>", unsafe_allow_html=True)
-
-    user_session = st.session_state.get("auth_user")
-    if user_session:
-        st.success(f"{user_session['role'].upper()}: {user_session['display_name']}")
-        if st.button("Sign Out", use_container_width=True):
-            st.session_state.pop("auth_user", None)
-            st.session_state.pop("donor_id", None)
-            st.rerun()
-    else:
-        st.info(
-            "**Demo Accounts (Fictional)**\n"
-            "- Donor: `aarav.sharma@example.org` / `Donor@123`\n"
-            "- Hospital: `deccan.pulse@example.org` / `Hospital@123`\n"
-            "- NGO: `redshield.ngo@example.org` / `Ngo@123`"
-        )
-
-# Animated Hero Landing Banner
-st.markdown(
-    """
-    <div class="bloodlink-hero">
-        <h1><span class="heartbeat-icon">🩸</span> BLOODLINK AI</h1>
-        <p><span class="gold-accent">Intelligent Blood Donation Coordination Through AI.</span>
-        Connecting donors, hospitals, and authorised NGOs with human-verified smart alerts,
-        multilingual LIFE AI voice assistance, and low-network resilience.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-# Animated KPI Counters from SQLite
-c1, c2, c3, c4 = st.columns(4)
-with c1:
-    st.markdown(
-        f"<div class='metric-card'><div class='metric-label'>Verified Donors</div>"
-        f"<div class='metric-value'>{metrics['total_donors']}</div>"
-        f"<div class='metric-sub'>{metrics['available_donors']} consented & ready</div></div>",
-        unsafe_allow_html=True,
-    )
-with c2:
-    st.markdown(
-        f"<div class='metric-card'><div class='metric-label'>Active Requests</div>"
-        f"<div class='metric-value'>{metrics['active_requests']}</div>"
-        f"<div class='metric-sub'>{metrics['pending_verifications']} awaiting NGO review</div></div>",
-        unsafe_allow_html=True,
-    )
-with c3:
-    st.markdown(
-        f"<div class='metric-card'><div class='metric-label'>Smart Alerts</div>"
-        f"<div class='metric-value'>{metrics['alerts_sent']}</div>"
-        f"<div class='metric-sub'>{metrics['unread_alerts']} unread • 100% human-verified</div></div>",
-        unsafe_allow_html=True,
-    )
-with c4:
-    st.markdown(
-        f"<div class='metric-card'><div class='metric-label'>Demo Certificates</div>"
-        f"<div class='metric-value'>{metrics['certificates_issued']}</div>"
-        f"<div class='metric-sub'>{metrics['fulfilled_requests']} requests fulfilled</div></div>",
-        unsafe_allow_html=True,
-    )
-
-st.markdown("<br>", unsafe_allow_html=True)
+ui.render_html("<div style='height:12px;'></div>")
 
 donors = db.get_all_donors()
 hospitals = db.get_all_hospitals()
@@ -102,69 +59,108 @@ requests_list = db.get_blood_requests()
 col_chart, col_map = st.columns([1.05, 1.15])
 
 with col_chart:
-    st.markdown("#### 📊 Blood Group Supply vs. Active Demand")
-    donor_counts = {bg: 0 for bg in db.VALID_BLOOD_GROUPS}
-    for d in donors:
-        if d["is_available"] and d.get("alert_consent", 1):
-            donor_counts[d["blood_group"]] = donor_counts.get(d["blood_group"], 0) + 1
+    with st.container(border=True):
+        st.markdown("#### Blood Group Supply vs. Active Demand")
+        donor_counts = {bg: 0 for bg in db.VALID_BLOOD_GROUPS}
+        for d in donors:
+            if d["is_available"] and d.get("alert_consent", 1):
+                donor_counts[d["blood_group"]] = donor_counts.get(d["blood_group"], 0) + 1
 
-    demand_counts = {bg: 0 for bg in db.VALID_BLOOD_GROUPS}
-    for r in requests_list:
-        if r["status"] not in ("Fulfilled", "Rejected"):
-            demand_counts[r["blood_group"]] = demand_counts.get(r["blood_group"], 0) + int(r["units_needed"])
+        demand_counts = {bg: 0 for bg in db.VALID_BLOOD_GROUPS}
+        for r in requests_list:
+            if r["status"] not in ("Fulfilled", "Rejected"):
+                demand_counts[r["blood_group"]] = demand_counts.get(r["blood_group"], 0) + int(r["units_needed"])
 
-    fig = go.Figure(
-        data=[
-            go.Bar(name="Available Donors", x=list(db.VALID_BLOOD_GROUPS), y=[donor_counts[b] for b in db.VALID_BLOOD_GROUPS], marker_color="#FBBF24"),
-            go.Bar(name="Requested Units", x=list(db.VALID_BLOOD_GROUPS), y=[demand_counts[b] for b in db.VALID_BLOOD_GROUPS], marker_color="#E11D48"),
-        ]
-    )
-    fig.update_layout(
-        barmode="group",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(15, 27, 56, 0.5)",
-        font=dict(color="#F8FAFC"),
-        margin=dict(l=20, r=20, t=25, b=25),
-        height=330,
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-    )
-    st.plotly_chart(fig, use_container_width=True)
+        fig = go.Figure(
+            data=[
+                go.Bar(name="Available Donors", x=list(db.VALID_BLOOD_GROUPS), y=[donor_counts[b] for b in db.VALID_BLOOD_GROUPS], marker_color="#101A2C"),
+                go.Bar(name="Requested Units", x=list(db.VALID_BLOOD_GROUPS), y=[demand_counts[b] for b in db.VALID_BLOOD_GROUPS], marker_color="#D7263D"),
+            ]
+        )
+        fig.update_layout(
+            barmode="group",
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#F8FAFC",
+            font=dict(color="#101A2C", family="Inter, sans-serif"),
+            margin=dict(l=16, r=16, t=28, b=20),
+            height=320,
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        )
+        st.plotly_chart(fig, width="stretch")
 
 with col_map:
-    st.markdown("#### 🗺️ Approximate Demo Network Map (Hospitals & Donors)")
-    m = folium.Map(location=[18.5, 78.5], zoom_start=5, tiles="CartoDB dark_matter")
-    for h in hospitals:
-        folium.Marker(
-            location=[h["latitude"], h["longitude"]],
-            popup=f"🏥 {h['name']} ({h['city']})",
-            icon=folium.Icon(color="blue", icon="plus-sign"),
-        ).add_to(m)
-    for d in donors:
-        folium.CircleMarker(
-            location=[d["latitude"], d["longitude"]],
-            radius=6,
-            color="#E11D48" if d["is_available"] else "#64748B",
-            fill=True,
-            fill_opacity=0.8,
-            popup=f"🩸 {d['blood_group']} Donor ({d['city']})",
-        ).add_to(m)
-    st_folium(m, width=None, height=330, returned_objects=[])
+    with st.container(border=True):
+        st.markdown("#### Approximate Demo Network Map")
+        map_fig = go.Figure()
+        if hospitals:
+            map_fig.add_trace(
+                go.Scattergeo(
+                    lat=[h["latitude"] for h in hospitals],
+                    lon=[h["longitude"] for h in hospitals],
+                    text=[f"Hospital: {h['name']} ({h['city']})" for h in hospitals],
+                    mode="markers",
+                    name="Hospitals",
+                    marker=dict(size=12, color="#101A2C", symbol="square", line=dict(width=1.5, color="#D4AF37")),
+                )
+            )
+        if donors:
+            map_fig.add_trace(
+                go.Scattergeo(
+                    lat=[d["latitude"] for d in donors],
+                    lon=[d["longitude"] for d in donors],
+                    text=[f"{d['blood_group']} Donor ({d['city']})" for d in donors],
+                    mode="markers",
+                    name="Donors",
+                    marker=dict(
+                        size=9,
+                        color=["#D7263D" if d["is_available"] else "#64748B" for d in donors],
+                        line=dict(width=1, color="#FFFFFF"),
+                    ),
+                )
+            )
+        map_fig.update_geos(
+            scope="asia",
+            center=dict(lat=20.5, lon=78.9),
+            projection_scale=3.4,
+            showland=True,
+            landcolor="#F1F5F9",
+            showcountries=True,
+            countrycolor="#CBD5E1",
+            showcoastlines=True,
+            coastlinecolor="#94A3B8",
+            showocean=True,
+            oceancolor="#E2E8F0",
+            bgcolor="#FFFFFF",
+        )
+        map_fig.update_layout(
+            margin=dict(l=0, r=0, t=10, b=0),
+            height=320,
+            paper_bgcolor="#FFFFFF",
+            font=dict(color="#101A2C", family="Inter, sans-serif"),
+            legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1),
+        )
+        st.plotly_chart(map_fig, width="stretch")
 
-st.markdown("#### 🏥 Recent Blood Requests (Privacy-Protected)")
+# Feature Cards with Clean SVG Icons
+st.markdown("#### Core Platform Capabilities")
+f1, f2, f3, f4 = st.columns(4)
+with f1:
+    ui.render_html(f"<div class='saas-card'>{ui.ICONS['hospital']}<h4>Hospital & AI Matching</h4><p>Submit blood requisitions with explainable donor matching and duplicate/risk screening.</p></div>")
+with f2:
+    ui.render_html(f"<div class='saas-card'>{ui.ICONS['shield']}<h4>Human NGO Verification</h4><p>Every request requires authorised NGO human verification before any donor alerts are issued.</p></div>")
+with f3:
+    ui.render_html(f"<div class='saas-card'>{ui.ICONS['mic']}<h4>LIFE AI Voice Assistant</h4><p>Multilingual voice and chat guidance in English, Hindi, Tamil, Telugu, and Kannada.</p></div>")
+with f4:
+    ui.render_html(f"<div class='saas-card'>{ui.ICONS['wifi']}<h4>Low-Network Resilience</h4><p>Lightweight offline drafting with IndexedDB caching and duplicate-safe synchronization.</p></div>")
+
+st.markdown("#### Recent Blood Requests (Privacy-Protected)")
 if requests_list:
     df_req = pd.DataFrame(requests_list)[
         ["id", "hospital_name", "blood_group", "units_needed", "urgency", "city", "status", "ai_risk_score"]
     ].head(6)
     df_req.columns = ["ID", "Hospital", "Blood", "Units", "Urgency", "City", "Status", "AI Risk"]
-    st.dataframe(df_req, use_container_width=True, hide_index=True)
+    st.dataframe(df_req, width="stretch", hide_index=True)
+else:
+    ui.render_empty_state("No Blood Requests", "Submitted hospital requests will appear here.", "activity")
 
-st.markdown("#### 🧭 Role-Based Navigation")
-n1, n2, n3, n4 = st.columns(4)
-with n1:
-    st.markdown("<div class='glass-card'><b>🩸 Donors</b><br><span style='color:#94A3B8;font-size:0.85rem;'>Page 1 & 4: Register, consent, manage alerts & voice readout.</span></div>", unsafe_allow_html=True)
-with n2:
-    st.markdown("<div class='glass-card'><b>🏥 Hospitals</b><br><span style='color:#94A3B8;font-size:0.85rem;'>Page 2: Submit requests, view AI matches & donor responses.</span></div>", unsafe_allow_html=True)
-with n3:
-    st.markdown("<div class='glass-card'><b>🛡️ Authorised NGOs</b><br><span style='color:#94A3B8;font-size:0.85rem;'>Page 3 & 5: Review AI risk/duplicates & approve alerts.</span></div>", unsafe_allow_html=True)
-with n4:
-    st.markdown("<div class='glass-card'><b>🎙️ LIFE AI & Offline</b><br><span style='color:#94A3B8;font-size:0.85rem;'>Page 6, 7 & 8: 5-language voice, certificates & offline sync.</span></div>", unsafe_allow_html=True)
+ui.render_footer()
